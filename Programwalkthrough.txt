@@ -1,0 +1,73 @@
+Program Walkthrough: Java Banking System 🏦
+This document explains the structure and logic of the Java Banking System application, file by file.
+
+1.Banking.java: The Superclass (Blueprint)
+This class is the foundation for all account types, acting as a general blueprint.
+
+Purpose: To define the common attributes and behaviors that every bank account shares.
+
+Attributes (Fields):
+
+accountNumber: A String to uniquely identify the account.
+
+balance: A double to store the amount of money.
+
+pin: An int for security.
+These fields are private, which means they can only be accessed by methods within this class. This is a key principle of encapsulation.
+
+Methods:
+
+1.Banking(...): The constructor, used to initialize a new account object with its essential details.
+
+2.withdraw(double amount): Decreases the balance if there are sufficient funds.
+
+3.deposit(double amount): Increases the balance.
+
+4.getBalance(): A simple "getter" method that returns the current balance.
+
+5.toString(): Provides a clean, human-readable string representation of the account's state.
+
+2.SavingsAccount.java & CurrentAccount.java: The Subclasses
+These classes represent specialized types of bank accounts that build upon the Banking blueprint.
+
+Purpose: To inherit general functionality from Banking and add unique features.
+
+Inheritance: The keyword extends Banking signifies that these classes inherit all public methods and properties from the Banking class.
+
+super(...): The super(accountNumber, balance, pin) line in their constructors is crucial. It calls the constructor of the parent class (Banking) to handle the initialization of the shared fields.
+
+Specialized Method:
+
+SavingsAccount has a unique method, applyInterest(double annualRate). This demonstrates how a subclass can have specialized behaviors. It calculates interest and uses the inherited deposit() method to add it to the balance.
+
+3.Loan.java: A Standalone Class
+This class is separate from the account hierarchy because a loan is a different financial product, not a type of deposit account.
+
+Purpose: To model a loan and provide a utility for calculating payments.
+
+Attributes:
+
+loanAmount: The principal amount borrowed.
+
+loanTenureInYears: The repayment period.
+
+annualInterestRate: The yearly interest rate.
+
+Method:
+
+calculateEMI(): This method implements the standard mathematical formula for calculating the Equated Monthly Installment (EMI), which is the fixed payment made by a borrower to a lender on a specified date each calendar month.
+
+4.BankingSystem.java: The Main Entry Point
+This is the "driver" class. Its main method is where the program execution begins.
+
+Purpose: To demonstrate the functionality of all the other classes by creating objects and simulating real-world operations.
+
+Execution Flow:
+
+Instantiation: It creates objects (instances) of SavingsAccount, CurrentAccount, and Loan, providing initial data to their constructors.
+
+Interaction: It calls methods on these objects to simulate banking activities. For example, it calls deposit(), withdraw(), and applyInterest() on the saving object.
+
+Output: It uses System.out.println() to print the state of the objects and the results of operations to the console. Because the classes have a toString() method, printing the object directly (System.out.println(saving)) produces a clean, informative output.
+
+By running this class, you see a complete simulation of how the different components of the banking system work together, showcasing key OOP principles like inheritance and encapsulation.
